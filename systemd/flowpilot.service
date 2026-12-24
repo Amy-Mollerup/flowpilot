@@ -3,7 +3,9 @@ Description=FlowPilot (Claude Code proactive assistant on Discord)
 After=network-online.target
 Wants=network-online.target
 OnFailure=flowpilot-notify.service
-StartLimitIntervalSec=300
+# A failed attempt takes about a minute (startup wait plus RestartSec), so the window has to be
+# wide enough for five of them or the limit never trips and OnFailure never sends the alert.
+StartLimitIntervalSec=900
 StartLimitBurst=5
 
 [Service]
